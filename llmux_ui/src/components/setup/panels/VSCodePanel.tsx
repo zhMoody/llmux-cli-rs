@@ -20,7 +20,7 @@ interface VscodeModel {
 	thinking: boolean;
 }
 
-// 单个别名 → VSCode 模型：id 为目标模型名、name 为别名、url 指向本网关
+// 单个别名 → VSCode 模型：id 与 name 均为网关别名（VSCode 按 id 调用，必须等同别名）、url 指向本网关
 function buildOne(a: AliasResponse, gatewayUrl: string): VscodeModel {
 	return {
 		id: a.alias,
@@ -130,19 +130,19 @@ export const VSCodePanel: React.FC<Props> = ({aliases, gatewayUrl}) => {
 		setModels((prev) => prev.filter((_, i) => i !== index));
 	}, []);
 
-	// 别名 → 目标模型 映射（id/name 下拉联动依据）
+	// 别名下拉选项
 	const aliasOptions = useMemo(
-		() => aliases.map((a) => ({alias: a.alias, target: a.target_model})),
+		() => aliases.map((a) => ({value: a.alias, label: a.alias})),
 		[aliases]
 	);
 
-	// 选别名 → name 同步 id 为对应目标模型（id 隐藏不展示）
+	// 选别名 → id/name 同步为该别名。id 只能用网关别名，不能是 target_model，
+	// 否则会生成 {id: 目标模型, name: 别名}，VSCode 按 id 调用时匹配不到别名。
 	const selectByName = useCallback(
 		(index: number, alias: string) => {
-			const found = aliasOptions.find((o) => o.alias === alias);
-			updateField(index, {name: alias, id: found ? found.target : ""});
+			updateField(index, {name: alias, id: alias});
 		},
-		[aliasOptions, updateField]
+		[updateField]
 	);
 
 	const json = useMemo(() => JSON.stringify(models, null, 2), [models]);
@@ -201,10 +201,7 @@ export const VSCodePanel: React.FC<Props> = ({aliases, gatewayUrl}) => {
 									<Select
 										value={m.name}
 										onChange={(v) => selectByName(i, v)}
-										options={aliasOptions.map((o) => ({
-											value: o.alias,
-											label: o.alias
-										}))}
+										options={aliasOptions}
 										placeholder={t("setup.vscode.selectModel")}
 									/>
 								</div>

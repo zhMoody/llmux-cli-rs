@@ -294,7 +294,7 @@ export const ja: Dict = {
   "setup.vscode.modelsList": "モデル",
   "setup.vscode.selectModel": "モデルを選択",
   "setup.vscode.modelsHint": "{n} 個のモデル",
-  "setup.vscode.note": "id はターゲットモデル名（VSCode がその名前で呼び出します）、name はゲートウェイのエイリアスを使用します。必要に応じて生成後に調整してください。",
+  "setup.vscode.note": "id と name はどちらもゲートウェイのエイリアスを使用します（VSCode は id で呼び出します）。必要に応じて生成後に調整してください。",
   "setup.tool.claude": "Claude Code",
   "setup.tool.claudeDesc": "Anthropic 公式 CLI",
   "setup.tool.vscode": "VSCode",

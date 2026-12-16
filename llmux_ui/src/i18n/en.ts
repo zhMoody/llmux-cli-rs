@@ -293,7 +293,7 @@ export const en: Dict = {
   "setup.vscode.modelsList": "Models",
   "setup.vscode.selectModel": "Select model",
   "setup.vscode.modelsHint": "{n} models",
-  "setup.vscode.note": "id uses the target model name (VSCode calls by it); name uses the gateway alias. Adjust after generating if needed.",
+  "setup.vscode.note": "Both id and name use the gateway alias (VSCode calls by id). Adjust after generating if needed.",
   "setup.tool.claude": "Claude Code",
   "setup.tool.claudeDesc": "Anthropic official CLI",
   "setup.tool.vscode": "VSCode",

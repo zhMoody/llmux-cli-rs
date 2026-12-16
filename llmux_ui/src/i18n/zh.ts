@@ -293,7 +293,7 @@ export const zh: Dict = {
   "setup.vscode.modelsList": "模型列表",
   "setup.vscode.selectModel": "选择模型",
   "setup.vscode.modelsHint": "共 {n} 个模型",
-  "setup.vscode.note": "id 使用目标模型名（VSCode 按此调用），name 使用网关别名；生成后可自行调整。",
+  "setup.vscode.note": "id 与 name 均使用网关别名（VSCode 按 id 调用）；生成后可自行调整。",
   "setup.tool.claude": "Claude Code",
   "setup.tool.claudeDesc": "Anthropic 官方 CLI",
   "setup.tool.vscode": "VSCode",
